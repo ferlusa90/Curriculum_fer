@@ -38,7 +38,6 @@
                 <a href="#habilidades" class="nav-link">Habilidades</a>
                 <a href="#experiencia" class="nav-link">Experiencia</a>
                 <a href="#proyectos" class="nav-link">Proyectos</a>
-                <a href="#data-playground" class="nav-link">Dashboard</a>
                 <a href="#contacto" class="nav-link">Contacto</a>
             </nav>
 
@@ -567,103 +566,7 @@
                     </div>
                 </div>
             </div>
-        <!-- Data Science Playground Section -->
-        <section id="data-playground" class="section data-playground-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Análisis Interactivo</span>
-                    <h2 class="section-title">Plantilla de Reporte de Datos</h2>
-                    <div class="section-line"></div>
-                </div>
 
-                <div class="playground-wrapper">
-                    <!-- Dashboard Control Panel -->
-                    <div class="playground-controls">
-                        <div class="control-group">
-                            <label for="modelSelect"><i class="fa-solid fa-brain"></i> Seleccionar Modelo Predictivo:</label>
-                            <select id="modelSelect" class="data-select">
-                                <option value="rf">Random Forest Classifier (Default)</option>
-                                <option value="xgb">XGBoost Gradient Boosting</option>
-                                <option value="lr">Regresión Logística Estándar</option>
-                            </select>
-                        </div>
-                        <div class="control-metrics">
-                            <div class="metric-card">
-                                <span class="metric-title">Precisión (Accuracy)</span>
-                                <span class="metric-value" id="metric-acc">92.4%</span>
-                            </div>
-                            <div class="metric-card">
-                                <span class="metric-title">F1-Score</span>
-                                <span class="metric-value" id="metric-f1">91.8%</span>
-                            </div>
-                            <div class="metric-card">
-                                <span class="metric-title">Datos Procesados</span>
-                                <span class="metric-value">8,000 registros</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dashboard Grid -->
-                    <div class="playground-dashboard">
-                        <!-- Chart 1: Loss Curve -->
-                        <div class="dashboard-chart-card">
-                            <h3>Curva de Aprendizaje (Training Loss)</h3>
-                            <div class="chart-container">
-                                <svg viewBox="0 0 300 150" class="svg-chart" id="lossChart">
-                                    <!-- Axes -->
-                                    <line x1="30" y1="10" x2="30" y2="130" class="chart-axis"/>
-                                    <line x1="30" y1="130" x2="290" y2="130" class="chart-axis"/>
-                                    
-                                    <!-- Gridlines -->
-                                    <line x1="30" y1="40" x2="290" y2="40" class="chart-gridline" />
-                                    <line x1="30" y1="70" x2="290" y2="70" class="chart-gridline" />
-                                    <line x1="30" y1="100" x2="290" y2="100" class="chart-gridline" />
-                                    
-                                    <!-- Path -->
-                                    <path d="M30,120 Q80,70 130,40 T280,25" fill="none" stroke="var(--accent)" stroke-width="3" id="lossCurve" />
-                                    
-                                    <!-- Labels -->
-                                    <text x="15" y="45" class="chart-label">0.8</text>
-                                    <text x="15" y="75" class="chart-label">0.5</text>
-                                    <text x="15" y="105" class="chart-label">0.2</text>
-                                    <text x="160" y="145" class="chart-label">Épocas de Entrenamiento</text>
-                                </svg>
-                            </div>
-                            <p class="chart-desc">Monitoreo de convergencia y prevención de sobreajuste (Overfitting).</p>
-                        </div>
-
-                        <!-- Chart 2: Heatmap -->
-                        <div class="dashboard-chart-card">
-                            <h3>Matriz de Correlación de Variables</h3>
-                            <div class="heatmap-container">
-                                <div class="heatmap-grid">
-                                    <div class="heatmap-header-cell"></div>
-                                    <div class="heatmap-header-cell">Edad</div>
-                                    <div class="heatmap-header-cell">Vistas</div>
-                                    <div class="heatmap-header-cell">Tickets</div>
-                                    
-                                    <div class="heatmap-header-cell">Edad</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-1">1.00</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.45); color: var(--text-primary);" id="hm-2">0.45</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.12); color: var(--text-primary);" id="hm-3">-0.12</div>
-                                    
-                                    <div class="heatmap-header-cell">Vistas</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.45); color: var(--text-primary);" id="hm-4">0.45</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-5">1.00</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(232, 141, 122, 0.35); color: var(--text-primary);" id="hm-6">0.35</div>
-                                    
-                                    <div class="heatmap-header-cell">Tickets</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.12); color: var(--text-primary);" id="hm-7">-0.12</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(232, 141, 122, 0.35); color: var(--text-primary);" id="hm-8">0.35</div>
-                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-9">1.00</div>
-                                </div>
-                            </div>
-                            <p class="chart-desc">Mapa de calor (heatmap) representando los coeficientes de correlación de Pearson.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- QR Code & Mobile CV Card Section -->
         <section id="qr-section" class="section qr-section">
