@@ -210,29 +210,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ejecutar una vez al inicio por si ya está visible
     checkScroll();
 
-    // ---------------------------------------------------------
-    // 5. CAMBIO DE TABS EN LÍNEA DE TIEMPO
-    // ---------------------------------------------------------
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const timelines = document.querySelectorAll('.timeline-container');
-
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetTab = btn.dataset.tab;
-
-            // Desactivar botones y activar el actual
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Ocultar líneas de tiempo y mostrar la actual
-            timelines.forEach(t => {
-                t.classList.remove('active');
-                if (t.id === `timeline-${targetTab}`) {
-                    t.classList.add('active');
-                }
-            });
-        });
-    });
 
     // ---------------------------------------------------------
     // 6. DETALLES EXTENDIBLES EN TARJETAS DE PROYECTOS
