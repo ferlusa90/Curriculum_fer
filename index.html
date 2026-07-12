@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV Virtual e Interactivo de Fernando Sánchez Luna - Profesor en Matemáticas, Data Analyst & BI Specialist. Análisis de Datos, SQL, Python, Power BI y Tableau.">
+    <title>Fernando Sánchez Luna | CV Virtual Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- QRCode.js Library from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme"> <!-- Default to dark mode for a tech, premium feel -->
+    <!-- Interactive Background Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#hero" class="logo">
+                <span class="logo-symbol">&lt;</span>
+                <span class="logo-text">FSL.data</span>
+                <span class="logo-symbol">/&gt;</span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#perfil" class="nav-link">Perfil</a>
+                <a href="#habilidades" class="nav-link">Habilidades</a>
+                <a href="#experiencia" class="nav-link">Experiencia</a>
+                <a href="#proyectos" class="nav-link">Proyectos</a>
+                <a href="#data-playground" class="nav-link">Dashboard</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema de color">
+                    <i class="fa-solid fa-sun icon-light"></i>
+                    <i class="fa-solid fa-moon icon-dark"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <span class="badge-welcome animate-fade">BIENVENIDO A MI CV INTERACTIVO</span>
+                <h1 class="hero-title">
+                    Fernando E. <span class="highlight">Sánchez Luna</span>
+                </h1>
+                <h2 class="hero-subtitle">
+                    <span class="typing-text">Profesor en Matemáticas | Data Analyst | Business Intelligence</span>
+                </h2>
+                <p class="hero-description">
+                    Especialista en transformar datos crudos en decisiones de negocio accionables, combinando una sólida formación lógico-matemática con tecnologías modernas como SQL, Python, Power BI y Tableau.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#proyectos" class="btn btn-primary">Ver Proyectos <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#contacto" class="btn btn-secondary">Contacto <i class="fa-solid fa-envelope"></i></a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/fernando-sanchez-759a93168" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/ferlusa90" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:fer.luna90@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="data-sphere">
+                    <div class="sphere-orbit"></div>
+                    <div class="sphere-orbit"></div>
+                    <div class="sphere-orbit"></div>
+                    <div class="sphere-core">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="perfil" class="section profile-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Sobre Mí</span>
+                    <h2 class="section-title">Resumen Profesional</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="profile-grid">
+                    <div class="profile-card profile-info-card">
+                        <p class="lead-text">
+                            Soy un profesional analítico con una sólida base lógico-matemática y más de 8 años de experiencia en gestión operativa, optimización de procesos y automatización de tareas.
+                        </p>
+                        <p>
+                            Me especializo en Business Intelligence, control de inventarios y análisis administrativo. Combino mis conocimientos en SQL, Python, Power BI, Tableau y Excel avanzado para desarrollar pipelines de datos limpios, estructurados y listos para la toma de decisiones estratégicas.
+                        </p>
+                        <p>
+                            Me gusta adentrarme a entender el negocio y encontrar junto con la empresa la mejor solución a sus problemas desde mis conocimientos y capacitando al personal. Busco poder entender los valores de la empresa, no mirarlo desde una mirada de números sino entendiendo el esfuerzo y los sueños que llegaron a construir el negocio.
+                        </p>
+                        <p>
+                            Mi experiencia y vocación como <strong>Profesor en Matemáticas</strong> han marcado profundamente mi camino como Analista de Datos. La docencia me brindó el arte de la comunicación clara: la habilidad de tomar variables complejas y modelos abstractos y explicarlos de forma simple a equipos no técnicos. De este modo, no solo analizo números, sino que sé contar la historia detrás de ellos, facilitando la toma de decisiones informada y la adopción de nuevas tecnologías mediante la capacitación directa del personal.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">+8</span>
+                                <span class="stat-label">Años de Exp. Operativa</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Retención en ETLs</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Foco Lógico-Matemático</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card profile-details-card">
+                        <h3>Detalles de Contacto</h3>
+                        <ul class="contact-details-list">
+                            <li>
+                                <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="detail-content">
+                                    <span class="detail-title">Ubicación</span>
+                                    <span class="detail-value">Santiago del Estero, Argentina</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="detail-content">
+                                    <span class="detail-title">Teléfono</span>
+                                    <span class="detail-value">+54 9 385 599 5145</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="detail-content">
+                                    <span class="detail-title">Correo</span>
+                                    <span class="detail-value"><a href="mailto:fer.luna90@gmail.com">fer.luna90@gmail.com</a></span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="detail-content">
+                                    <span class="detail-title">Educación Actual</span>
+                                    <span class="detail-value">Bases de Datos e IA (En curso, ITSE)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="habilidades" class="section skills-section alternate-bg">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Competencias</span>
+                    <h2 class="section-title">Habilidades Técnicas</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Category 1: Lenguajes y BD -->
+                    <div class="skills-category-card">
+                        <div class="category-header">
+                            <div class="category-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Programación & Bases de Datos</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">SQL (Consultas, Joins, Agrupamientos)</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Python (Pandas, Numpy, PCA)</span>
+                                    <span class="skill-percent">Intermedio-Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Google Apps Script (Automatizaciones)</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Business Intelligence -->
+                    <div class="skills-category-card">
+                        <div class="category-header">
+                            <div class="category-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                            <h3>Visualización & Business Intelligence</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Excel Avanzado (Macros, Tablas Dinámicas)</span>
+                                    <span class="skill-percent">Experto</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Power BI (Dashboards, DAX)</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Tableau (Visualización Interactiva)</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Negocio y Gestión -->
+                    <div class="skills-category-card">
+                        <div class="category-header">
+                            <div class="category-icon"><i class="fa-solid fa-gears"></i></div>
+                            <h3>Gestión Operativa & Análisis</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Control de Stock e Inventarios</span>
+                                    <span class="skill-percent">Experto</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Optimización de Compras y Proveedores</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Rendición de Cuentas y Auditoría</span>
+                                    <span class="skill-percent">Avanzado</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Timeline -->
+        <section id="experiencia" class="section timeline-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Mi Trayectoria</span>
+                    <h2 class="section-title">Experiencia y Educación</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="timeline-tabs">
+                    <button class="tab-btn active" data-tab="exp">Experiencia Profesional</button>
+                    <button class="tab-btn" data-tab="edu">Educación y Certificaciones</button>
+                </div>
+
+                <div class="timeline-container active" id="timeline-exp">
+                    <!-- Role 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2020 - Actualidad</div>
+                        <div class="timeline-content">
+                            <h3>Administrativo de Compras y Suministros</h3>
+                            <h4>Poder Judicial - Secretaría de Administración | Santiago del Estero</h4>
+                            <ul>
+                                <li><strong>Optimización de adquisiciones:</strong> Diseñé plantillas de análisis avanzado en Excel para evaluar métricas de Precio-Calidad, agilizando los tiempos de decisión sobre compras.</li>
+                                <li><strong>Gestión estratégica de proveedores:</strong> Centralicé el control y presupuestos mediante análisis comparativos, asegurando un equilibrio óptimo costo-calidad.</li>
+                                <li><strong>Sistematización documental:</strong> Estructuré un sistema de archivo digital que garantiza alta disponibilidad y recuperación rápida para auditorías.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2026</div>
+                        <div class="timeline-content">
+                            <h3>Proyecto Independiente - Sistema de Stock para Autopartes</h3>
+                            <h4>Desarrollo de Herramienta de Gestión Operativa | Santiago del Estero</h4>
+                            <ul>
+                                <li><strong>Desarrollo del Sistema:</strong> Diseñé e instalé un sistema de gestión de inventario completo para un negocio de motocicletas, incorporando control de stock, precios y registro de ventas diario.</li>
+                                <li><strong>Capacitación y Adopción:</strong> Capacité al personal de manera directa en el uso diario del software, logrando una adopción del 100% de la herramienta.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2016 - 2019</div>
+                        <div class="timeline-content">
+                            <h3>Analista Administrativo - Rendición de Cuentas</h3>
+                            <h4>Universidad Nacional de Santiago del Estero (UNSE) | Santiago del Estero</h4>
+                            <ul>
+                                <li><strong>Mitigación de riesgos financieros:</strong> Desarrollé protocolos de verificación tributaria (C.A.E. y AFIP), minimizando errores y asegurando la correcta adjudicación de recursos.</li>
+                                <li><strong>Auditoría de datos:</strong> Lideré auditorías documentales complejas para certificar la integridad de datos financieros contra los presupuestos anuales proyectados.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2012 - 2020</div>
+                        <div class="timeline-content">
+                            <h3>Profesor en Matemáticas - Docencia y Mentoría Académica</h3>
+                            <h4>Educación Formal y Clases Particulares | Santiago del Estero</h4>
+                            <ul>
+                                <li><strong>Transmisión de conocimiento complejo:</strong> Diseño de explicaciones e instrumentación didáctica para simplificar conceptos abstractos (cálculo, álgebra, geometría y estadística) para estudiantes de distintos niveles académicos.</li>
+                                <li><strong>Pensamiento analítico estructurado:</strong> Aplicación cotidiana de la lógica matemática formal, lo cual forjó mi método de diagnóstico y estructuración de algoritmos, queries SQL y flujos ETL en mi rol de analista.</li>
+                                <li><strong>Liderazgo y capacitación de personas:</strong> Conducción y mentoría de grupos de estudiantes, reforzando habilidades blandas críticas para la formación y capacitación de personal en software y herramientas de BI.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2010 - 2011</div>
+                        <div class="timeline-content">
+                            <h3>Asesor Comercial y Administrativo</h3>
+                            <h4>Le Mans Automotores | Santiago del Estero</h4>
+                            <ul>
+                                <li>Gestión de documentación de planes de ahorro automotor, venta consultiva y fidelización comercial de clientes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="timeline-edu">
+                    <!-- Academic 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">En Curso</div>
+                        <div class="timeline-content">
+                            <h3>Tecnicatura en Bases de Datos e Inteligencia Artificial</h3>
+                            <h4>Instituto Tecnológico de Santiago del Estero (ITSE)</h4>
+                            <p>Formación orientada a modelado de datos, análisis predictivo, inteligencia de negocios y algoritmos de Machine Learning.</p>
+                        </div>
+                    </div>
+
+                    <!-- Academic 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2012 - 2020</div>
+                        <div class="timeline-content">
+                            <h3>Profesorado en Matemáticas</h3>
+                            <h4>Universidad Nacional de Santiago del Estero (UNSE)</h4>
+                            <p>Sólida base lógico-matemática, estadística descriptiva e inferencial, y análisis abstracto de problemas complejos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Academic 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2017 - 2019</div>
+                        <div class="timeline-content">
+                            <h3>Tecnicatura en Gestión y Administración</h3>
+                            <h4>Universidad Nacional de Santiago del Estero (UNSE)</h4>
+                            <p>Especialización en control operativo, finanzas públicas y administración de recursos humanos/materiales.</p>
+                        </div>
+                    </div>
+
+                    <!-- Certification -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Certificaciones Clave</div>
+                        <div class="timeline-content">
+                            <h3>Cursos y Certificaciones Profesionales</h3>
+                            <ul class="cert-list">
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Tableau Professional</strong> - Coderhouse</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Procesamiento de Datos en Excel</strong> - Coderhouse</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Programación Inicial en Python</strong> - Codo a Codo 4.0</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="proyectos" class="section projects-section alternate-bg">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Portafolio</span>
+                    <h2 class="section-title">Proyectos Destacados</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Data Mining -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-tag">CIENCIA DE DATOS</span>
+                            <div class="project-links">
+                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" title="Ver Código en GitHub"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" title="Ver App en Streamlit"><i class="fa-solid fa-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Minería de Datos - Pipeline de Streaming</h3>
+                            <p class="project-summary">
+                                Proyecto integrador de fin de etapa consistente en el análisis y limpieza de un dataset de streaming con problemas de calidad, aplicando reducción de dimensionalidad (PCA).
+                            </p>
+                            
+                            <!-- Interactive Pipeline Flowchart inside the card -->
+                            <div class="interactive-flowchart">
+                                <div class="flow-step" data-step="1">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                    <span>Inspección</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="2">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-filter"></i></div>
+                                    <span>Limpieza</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="3">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-compress"></i></div>
+                                    <span>PCA</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="4">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-display"></i></div>
+                                    <span>Dashboard</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Hidden details toggled by JS -->
+                            <div class="project-detail-panel" id="detail-mining">
+                                <p class="detail-subtitle">Métricas de Impacto:</p>
+                                <ul>
+                                    <li>Reducción y limpieza: de 8160 a 8000 registros depurados (Retención de 98.04%).</li>
+                                    <li>Estrategia sin pérdida ciega: Selección con lógica de calidad (login reciente, cercanía al consumo típico).</li>
+                                    <li>Librerías: Python, Pandas, Scikit-learn (StandardScaler, PCA), Streamlit.</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn-toggle-details" data-target="detail-mining">Ver Detalles del Pipeline</button>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">ETL</span>
+                            <span class="tech-badge">PCA</span>
+                            <span class="tech-badge">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Web Development -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-tag">DESARROLLO WEB</span>
+                            <div class="project-links">
+                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" title="Ver Código en GitHub"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Sitio Web Profesional - Dra. Gimena Gimenez</h3>
+                            <p class="project-summary">
+                                Landing page médica optimizada y de alta conversión dedicada a la salud visual y estética periocular, implementada con foco responsivo y animaciones personalizadas.
+                            </p>
+                            
+                            <div class="project-preview-box">
+                                <div class="snellen-preview">
+                                    <span class="snellen-letter">E</span>
+                                    <span class="snellen-letter blurred">F P</span>
+                                    <span class="snellen-letter blurred">T O Z</span>
+                                </div>
+                                <div class="preview-text">Diseño UX con Loader Snellen dinámico</div>
+                            </div>
+
+                            <div class="project-detail-panel" id="detail-web">
+                                <p class="detail-subtitle">Características del Desarrollo:</p>
+                                <ul>
+                                    <li>Animación interactiva: Snellen Chart Loader para simular un test visual real.</li>
+                                    <li>Interactividad: Slider fluido de tratamientos estéticos médicos.</li>
+                                    <li>Enfoque comercial: Botones CTA estratégicos integrados directamente a mensajería (WhatsApp).</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn-toggle-details" data-target="detail-web">Ver Detalles Técnicos</button>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">TailwindCSS</span>
+                            <span class="tech-badge">Vanilla JS</span>
+                            <span class="tech-badge">UX/UI</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Management System -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-tag">AUTOMATIZACIÓN</span>
+                            <div class="project-links">
+                                <span class="badge-lock" title="Código privado comercial"><i class="fa-solid fa-lock"></i> Proyecto Privado</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Sistema de Gestión de Stock de Autopartes</h3>
+                            <p class="project-summary">
+                                Software de gestión operativa integral para comercio de repuestos de motocicletas, automatizando el control de existencias, cálculo de márgenes y registro de caja.
+                            </p>
+
+                            <div class="system-stats-box">
+                                <div class="sys-stat">
+                                    <span class="sys-num">100%</span>
+                                    <span class="sys-txt">Control Stock</span>
+                                </div>
+                                <div class="sys-stat">
+                                    <span class="sys-num">0%</span>
+                                    <span class="sys-txt">Pérdida Registro</span>
+                                </div>
+                            </div>
+
+                            <div class="project-detail-panel" id="detail-stock">
+                                <p class="detail-subtitle">Implementación y Resultados:</p>
+                                <ul>
+                                    <li>Optimización de ventas: Control en tiempo real de códigos de producto, alertas de bajo stock y variaciones de precio.</li>
+                                    <li>Capacitación del cliente: Formación de operarios sin conocimientos técnicos previos.</li>
+                                    <li>Lógica: Algoritmos eficientes de búsqueda y actualización de inventario.</li>
+                                </ul>
+                            </div>
+                            
+                            <button class="btn-toggle-details" data-target="detail-stock">Ver Detalles del Sistema</button>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Stock Control</span>
+                            <span class="tech-badge">Gestión Comercial</span>
+                            <span class="tech-badge">User Training</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- Data Science Playground Section -->
+        <section id="data-playground" class="section data-playground-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Análisis Interactivo</span>
+                    <h2 class="section-title">Plantilla de Reporte de Datos</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="playground-wrapper">
+                    <!-- Dashboard Control Panel -->
+                    <div class="playground-controls">
+                        <div class="control-group">
+                            <label for="modelSelect"><i class="fa-solid fa-brain"></i> Seleccionar Modelo Predictivo:</label>
+                            <select id="modelSelect" class="data-select">
+                                <option value="rf">Random Forest Classifier (Default)</option>
+                                <option value="xgb">XGBoost Gradient Boosting</option>
+                                <option value="lr">Regresión Logística Estándar</option>
+                            </select>
+                        </div>
+                        <div class="control-metrics">
+                            <div class="metric-card">
+                                <span class="metric-title">Precisión (Accuracy)</span>
+                                <span class="metric-value" id="metric-acc">92.4%</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-title">F1-Score</span>
+                                <span class="metric-value" id="metric-f1">91.8%</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-title">Datos Procesados</span>
+                                <span class="metric-value">8,000 registros</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="playground-dashboard">
+                        <!-- Chart 1: Loss Curve -->
+                        <div class="dashboard-chart-card">
+                            <h3>Curva de Aprendizaje (Training Loss)</h3>
+                            <div class="chart-container">
+                                <svg viewBox="0 0 300 150" class="svg-chart" id="lossChart">
+                                    <!-- Axes -->
+                                    <line x1="30" y1="10" x2="30" y2="130" class="chart-axis"/>
+                                    <line x1="30" y1="130" x2="290" y2="130" class="chart-axis"/>
+                                    
+                                    <!-- Gridlines -->
+                                    <line x1="30" y1="40" x2="290" y2="40" class="chart-gridline" />
+                                    <line x1="30" y1="70" x2="290" y2="70" class="chart-gridline" />
+                                    <line x1="30" y1="100" x2="290" y2="100" class="chart-gridline" />
+                                    
+                                    <!-- Path -->
+                                    <path d="M30,120 Q80,70 130,40 T280,25" fill="none" stroke="var(--accent)" stroke-width="3" id="lossCurve" />
+                                    
+                                    <!-- Labels -->
+                                    <text x="15" y="45" class="chart-label">0.8</text>
+                                    <text x="15" y="75" class="chart-label">0.5</text>
+                                    <text x="15" y="105" class="chart-label">0.2</text>
+                                    <text x="160" y="145" class="chart-label">Épocas de Entrenamiento</text>
+                                </svg>
+                            </div>
+                            <p class="chart-desc">Monitoreo de convergencia y prevención de sobreajuste (Overfitting).</p>
+                        </div>
+
+                        <!-- Chart 2: Heatmap -->
+                        <div class="dashboard-chart-card">
+                            <h3>Matriz de Correlación de Variables</h3>
+                            <div class="heatmap-container">
+                                <div class="heatmap-grid">
+                                    <div class="heatmap-header-cell"></div>
+                                    <div class="heatmap-header-cell">Edad</div>
+                                    <div class="heatmap-header-cell">Vistas</div>
+                                    <div class="heatmap-header-cell">Tickets</div>
+                                    
+                                    <div class="heatmap-header-cell">Edad</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-1">1.00</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.45); color: var(--text-primary);" id="hm-2">0.45</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.12); color: var(--text-primary);" id="hm-3">-0.12</div>
+                                    
+                                    <div class="heatmap-header-cell">Vistas</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.45); color: var(--text-primary);" id="hm-4">0.45</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-5">1.00</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(232, 141, 122, 0.35); color: var(--text-primary);" id="hm-6">0.35</div>
+                                    
+                                    <div class="heatmap-header-cell">Tickets</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 0.12); color: var(--text-primary);" id="hm-7">-0.12</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(232, 141, 122, 0.35); color: var(--text-primary);" id="hm-8">0.35</div>
+                                    <div class="heatmap-cell" style="background-color: rgba(0, 229, 255, 1); color: #080c16;" id="hm-9">1.00</div>
+                                </div>
+                            </div>
+                            <p class="chart-desc">Mapa de calor (heatmap) representando los coeficientes de correlación de Pearson.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Code & Mobile CV Card Section -->
+        <section id="qr-section" class="section qr-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Acceso Móvil</span>
+                    <h2 class="section-title">Mi CV en tu Bolsillo</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="qr-container-card">
+                    <div class="qr-info">
+                        <h3>Lleva este CV a donde vayas</h3>
+                        <p>
+                            Este código QR se genera dinámicamente según la dirección del navegador. Escanéalo con tu teléfono inteligente para abrir este currículum interactivo en cualquier momento y compartirlo fácilmente con reclutadores.
+                        </p>
+                        <div class="qr-link-display">
+                            <i class="fa-solid fa-link"></i>
+                            <span id="qrUrlText">Cargando enlace...</span>
+                        </div>
+                        <button id="downloadQrBtn" class="btn btn-secondary"><i class="fa-solid fa-download"></i> Descargar Código QR</button>
+                    </div>
+                    <div class="qr-graphic-box">
+                        <div class="qr-card">
+                            <div class="qr-card-header">
+                                <div class="qr-card-avatar">FS</div>
+                                <div class="qr-card-title">
+                                    <h4>Fernando Sánchez Luna</h4>
+                                    <span>Data Analyst | BI</span>
+                                </div>
+                            </div>
+                            <!-- Dynamic QR Rendered here -->
+                            <div class="qr-code-wrapper">
+                                <div id="qrcode"></div>
+                            </div>
+                            <div class="qr-card-footer">
+                                <span>ESCANEAR PARA VER</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="section contact-section alternate-bg">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Conectemos</span>
+                    <h2 class="section-title">Contacto e Interacción</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card contact-info">
+                        <h3>¿Hablamos sobre datos?</h3>
+                        <p>
+                            Si buscas a alguien enfocado en resolver problemas complejos mediante la lógica matemática, construir visualizaciones intuitivas en BI o estructurar pipelines de datos limpios, estaré encantado de conversar contigo.
+                        </p>
+                        
+                        <div class="contact-methods">
+                            <a href="mailto:fer.luna90@gmail.com" class="contact-method-item">
+                                <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="info">
+                                    <span class="label">Correo Electrónico</span>
+                                    <span class="val">fer.luna90@gmail.com</span>
+                                </div>
+                            </a>
+                            <a href="https://wa.me/5493855995145" class="contact-method-item" target="_blank">
+                                <div class="icon"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div class="info">
+                                    <span class="label">WhatsApp</span>
+                                    <span class="val">+54 9 385 599 5145</span>
+                                </div>
+                            </a>
+                            <a href="https://linkedin.com/in/fernando-sanchez-759a93168" class="contact-method-item" target="_blank">
+                                <div class="icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                                <div class="info">
+                                    <span class="label">LinkedIn</span>
+                                    <span class="val">fernando-sanchez-759a93168</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Client-side Interactive message simulator -->
+                    <div class="contact-card contact-form-card">
+                        <h3>Simulador de WhatsApp Rápido</h3>
+                        <p class="form-desc">Escribe un mensaje para generar un enlace de chat directo a mi WhatsApp:</p>
+                        
+                        <div class="msg-form">
+                            <div class="form-group">
+                                <label for="senderName">Tu Nombre o Empresa</label>
+                                <input type="text" id="senderName" placeholder="Ej. Juan Pérez - Empresa X">
+                            </div>
+                            <div class="form-group">
+                                <label for="senderMsg">Tu Mensaje</label>
+                                <textarea id="senderMsg" rows="4" placeholder="Hola Fernando, me interesa tu perfil para un proyecto de analítica de datos..."></textarea>
+                            </div>
+                            <button id="sendWhatsappBtn" class="btn btn-primary btn-block"><i class="fa-brands fa-whatsapp"></i> Generar Mensaje de WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container footer-container">
+            <p>&copy; 2026 Fernando E. Sánchez Luna. Todos los derechos reservados.</p>
+            <p class="footer-meta">Diseño Web Premium construido con HTML5 y Vanilla CSS</p>
+            <a href="#hero" class="back-to-top" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
