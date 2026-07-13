@@ -4,6 +4,19 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // ---------------------------------------------------------
+    // 0. FORZAR SCROLL AL INICIO AL CARGAR LA PÁGINA
+    // ---------------------------------------------------------
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    
+    // Asegurar scroll al inicio en navegadores con carga diferida
+    setTimeout(() => {
+        window.scrollTo(0, 0);
+    }, 10);
+
+    // ---------------------------------------------------------
     // 1. TEMA DE COLOR (DARK / LIGHT MODE)
     // ---------------------------------------------------------
     const themeToggle = document.getElementById('themeToggle');
