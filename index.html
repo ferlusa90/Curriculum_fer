@@ -55,11 +55,13 @@
         </div>
     </header>
 
-    <main>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+    <main id="contenido-principal">
         <!-- Hero Section -->
         <section id="hero" class="hero-section">
             <div class="hero-content">
-                <span class="badge-welcome animate-fade">BIENVENIDO A MI CV INTERACTIVO</span>
+                <span class="badge-welcome animate-fade"><span class="status-dot"></span> DISPONIBLE PARA NUEVOS DESAFÍOS</span>
                 <h1 class="hero-title">
                     Fernando E. <span class="highlight">Sánchez Luna</span>
                 </h1>
@@ -70,8 +72,13 @@
                     Especialista en potenciar negocios mediante soluciones de Inteligencia Artificial y Business Intelligence, combinando una sólida base lógico-matemática con la capacitación activa del personal para garantizar una adopción tecnológica exitosa.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">Ver Proyectos <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="#contacto" class="btn btn-secondary">Contacto <i class="fa-solid fa-envelope"></i></a>
+                    <a href="#proyectos" class="btn btn-primary">Explorar proyectos <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="https://github.com/ferlusa90" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github"></i></a>
+                </div>
+                <div class="hero-proof" aria-label="Resumen de capacidades">
+                    <div><strong>04</strong><span>Proyectos<br>destacados</span></div>
+                    <div><strong>SQL</strong><span>Datos<br>estructurados</span></div>
+                    <div><strong>BI</strong><span>Decisiones<br>claras</span></div>
                 </div>
                 <div class="hero-socials">
                     <a href="https://linkedin.com/in/fernando-sanchez-759a93168" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
@@ -80,14 +87,30 @@
                 </div>
             </div>
             
-            <div class="hero-visual">
-                <div class="data-sphere">
-                    <div class="sphere-orbit"></div>
-                    <div class="sphere-orbit"></div>
-                    <div class="sphere-orbit"></div>
-                    <div class="sphere-core">
-                        <i class="fa-solid fa-chart-line"></i>
+            <div class="hero-visual" aria-label="Visualización decorativa de datos en tres dimensiones">
+                <div class="hero-data-lab" id="heroDataLab">
+                    <div class="lab-topline"><span>LIVE DATA LAYER</span><span class="lab-pulse">● ONLINE</span></div>
+                    <div class="data-cube" aria-hidden="true">
+                        <div class="cube-face cube-front"><span>PY</span></div>
+                        <div class="cube-face cube-back"></div>
+                        <div class="cube-face cube-right"><span>SQL</span></div>
+                        <div class="cube-face cube-left"></div>
+                        <div class="cube-face cube-top"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="cube-face cube-bottom"></div>
                     </div>
+                    <div class="orbital-ring ring-one"></div>
+                    <div class="orbital-ring ring-two"></div>
+                    <div class="data-node node-one"></div><div class="data-node node-two"></div><div class="data-node node-three"></div>
+                    <div class="lab-chart">
+                        <div class="chart-label"><span>INSIGHT SIGNAL</span><strong>+98.04%</strong></div>
+                        <svg viewBox="0 0 360 100" role="img" aria-label="Tendencia ascendente de calidad de datos">
+                            <defs><linearGradient id="chartStroke" x1="0" x2="1"><stop stop-color="#38d6ff"/><stop offset="1" stop-color="#65f7c4"/></linearGradient></defs>
+                            <path class="chart-area" d="M0,88 C28,82 42,58 75,68 S120,77 145,46 S201,64 224,31 S267,50 292,18 S335,31 360,5 L360,100 L0,100 Z"/>
+                            <path class="chart-line" d="M0,88 C28,82 42,58 75,68 S120,77 145,46 S201,64 224,31 S267,50 292,18 S335,31 360,5"/>
+                        </svg>
+                    </div>
+                    <div class="lab-metric metric-a"><span>Data quality</span><strong>98.0</strong><em>+12.4%</em></div>
+                    <div class="lab-metric metric-b"><span>Models</span><strong>04</strong><em>ACTIVE</em></div>
                 </div>
             </div>
         </section>
@@ -423,6 +446,8 @@
                 <div class="section-header">
                     <span class="section-tag">Portafolio</span>
                     <h2 class="section-title">Proyectos Destacados</h2>
+                    <p class="projects-intro">Una selección de soluciones desarrolladas. Cada proyecto público incluye su código fuente para revisar la implementación, las herramientas y el proceso de trabajo.</p>
+                    <a class="projects-profile-link" href="https://github.com/ferlusa90" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver todos mis proyectos en GitHub</a>
                     <div class="section-line"></div>
                 </div>
 
@@ -432,14 +457,14 @@
                         <div class="project-header">
                             <span class="project-tag">CIENCIA DE DATOS</span>
                             <div class="project-links">
-                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" title="Ver Código en GitHub"><i class="fa-brands fa-github"></i></a>
-                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" title="Ver App en Streamlit"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub" aria-label="Ver código de Minería de Datos en GitHub"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" rel="noopener noreferrer" title="Ver aplicación en Streamlit" aria-label="Ver aplicación de Minería de Datos"><i class="fa-solid fa-up-right-from-square"></i></a>
                             </div>
                         </div>
                         <div class="project-body">
-                            <h3>Minería de Datos - Pipeline de Streaming</h3>
+                            <h3>Trabajo Final: Minería de Datos - Pipeline de Streaming</h3>
                             <p class="project-summary">
-                                Proyecto integrador de fin de etapa consistente en el análisis y limpieza de un dataset de streaming con problemas de calidad, aplicando reducción de dimensionalidad (PCA).
+                                Proyecto integrador de Minería de Datos 1: análisis y limpieza reproducible de un dataset de streaming con problemas de calidad, EDA, visualización y reducción de dimensionalidad mediante PCA.
                             </p>
                             
                             <!-- Interactive Pipeline Flowchart inside the card -->
@@ -470,12 +495,18 @@
                                 <p class="detail-subtitle">Métricas de Impacto:</p>
                                 <ul>
                                     <li>Reducción y limpieza: de 8160 a 8000 registros depurados (Retención de 98.04%).</li>
+                                    <li>Calidad final: 0 nulos, 0 duplicados exactos y 0 identificadores de usuario repetidos.</li>
                                     <li>Estrategia sin pérdida ciega: Selección con lógica de calidad (login reciente, cercanía al consumo típico).</li>
                                     <li>Librerías: Python, Pandas, Scikit-learn (StandardScaler, PCA), Streamlit.</li>
                                 </ul>
                             </div>
                             
                             <button class="btn-toggle-details" data-target="detail-mining">Ver Detalles del Pipeline</button>
+                            <div class="project-actions">
+                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código</a>
+                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Ver demo</a>
+                                <a href="assets/informes/informe-final-mineria-de-datos.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Ver informe final</a>
+                            </div>
                         </div>
                         <div class="project-footer">
                             <span class="tech-badge">Python</span>
@@ -490,7 +521,7 @@
                         <div class="project-header">
                             <span class="project-tag">DESARROLLO WEB</span>
                             <div class="project-links">
-                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" title="Ver Código en GitHub"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub" aria-label="Ver código del sitio web en GitHub"><i class="fa-brands fa-github"></i></a>
                             </div>
                         </div>
                         <div class="project-body">
@@ -518,6 +549,9 @@
                             </div>
                             
                             <button class="btn-toggle-details" data-target="detail-web">Ver Detalles Técnicos</button>
+                            <div class="project-actions">
+                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código</a>
+                            </div>
                         </div>
                         <div class="project-footer">
                             <span class="tech-badge">HTML5</span>
@@ -567,6 +601,39 @@
                             <span class="tech-badge">Stock Control</span>
                             <span class="tech-badge">Gestión Comercial</span>
                             <span class="tech-badge">User Training</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Data Science Portfolio -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-tag">ANÁLISIS DE DATOS</span>
+                            <div class="project-links">
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer" title="Ver repositorio en GitHub" aria-label="Ver Portafolio de Ciencia de Datos en GitHub"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Portafolio de Ciencia de Datos</h3>
+                            <p class="project-summary">
+                                Colección de trabajos de análisis y ciencia de datos que documenta el uso de Python, exploración de información y visualización para convertir datos en hallazgos accionables.
+                            </p>
+                            <div class="project-detail-panel" id="detail-data-portfolio">
+                                <p class="detail-subtitle">Qué se puede revisar:</p>
+                                <ul>
+                                    <li>Proceso de análisis, preparación de datos y documentación técnica.</li>
+                                    <li>Uso de notebooks y herramientas de visualización para comunicar resultados.</li>
+                                    <li>Repositorio público para revisar el trabajo y su evolución.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-toggle-details" data-target="detail-data-portfolio">Ver contenido del repositorio</button>
+                            <div class="project-actions">
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver repositorio</a>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Data Analysis</span>
+                            <span class="tech-badge">Visualización</span>
                         </div>
                     </div>
                 </div>

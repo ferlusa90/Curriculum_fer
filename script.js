@@ -3,6 +3,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // ---------------------------------------------------------
     // 0. FORZAR SCROLL AL INICIO AL CARGAR LA PÁGINA
     // ---------------------------------------------------------
@@ -177,7 +178,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         requestAnimationFrame(animateParticles);
     }
-    animateParticles();
+    if (!prefersReducedMotion) {
+        animateParticles();
+    } else {
+        canvas.style.display = 'none';
+    }
+
+    // ---------------------------------------------------------
+    // 3.1 PROFUNDIDAD SUAVE EN EL PANEL DE DATOS 3D
+    // ---------------------------------------------------------
+    const heroDataLab = document.getElementById('heroDataLab');
+    if (heroDataLab && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        heroDataLab.addEventListener('pointermove', (event) => {
+            const bounds = heroDataLab.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            heroDataLab.style.transform = `rotateX(${-y * 4}deg) rotateY(${x * 5}deg)`;
+        });
+
+        heroDataLab.addEventListener('pointerleave', () => {
+            heroDataLab.style.transform = '';
+        });
+    }
 
     // ---------------------------------------------------------
     // 4. ANIMACIÓN DE BARRAS DE HABILIDAD AL HACER SCROLL
