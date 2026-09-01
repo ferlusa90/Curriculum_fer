@@ -41,6 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
             body.classList.add('light-theme');
             localStorage.setItem('theme', 'light');
         }
+
+        // Actualiza la paleta del fondo sin esperar otro movimiento del cursor.
+        requestDottedRedraw();
     });
 
     // ---------------------------------------------------------
@@ -63,123 +66,73 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ---------------------------------------------------------
-    // 3. CANVAS DE PARTÍCULAS INTERACTIVO (EFECTO RED DE DATOS)
+    // 3. DOTTED SURFACE - SUPERFICIE DE DATOS CON PROFUNDIDAD SUAVE
     // ---------------------------------------------------------
     const canvas = document.getElementById('particleCanvas');
     const ctx = canvas.getContext('2d');
 
-    let particles = [];
-    const maxParticles = 60;
-    const connectionDistance = 110;
-    let mouse = { x: null, y: null };
+    const dotSettings = { spacing: 24, size: 1.15, opacity: 0.8, influence: 220 };
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let pointer = { x: -9999, y: -9999, active: false };
+    let animatedFrame = null;
 
-    // Redimensionar Canvas
+    // Canvas nítido en pantallas de alta densidad, sin cargar librerías 3D.
     function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Rastreo del Mouse
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-
-    window.addEventListener('mouseout', () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-
-    // Clase Partícula
-    class Particle {
-        constructor() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.vx = (Math.random() - 0.5) * 0.5; // Velocidad X
-            this.vy = (Math.random() - 0.5) * 0.5; // Velocidad Y
-            this.radius = Math.random() * 2 + 1;
-        }
-
-        update() {
-            // Mover partícula
-            this.x += this.vx;
-            this.y += this.vy;
-
-            // Rebotar en bordes
-            if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
-            if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
-        }
-
-        draw() {
-            const isDark = !body.classList.contains('light-theme');
-            ctx.fillStyle = isDark ? 'rgba(0, 229, 255, 0.45)' : 'rgba(2, 132, 199, 0.35)';
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = window.innerWidth;
+        canvasHeight = window.innerHeight;
+        canvas.width = Math.round(canvasWidth * pixelRatio);
+        canvas.height = Math.round(canvasHeight * pixelRatio);
+        canvas.style.width = `${canvasWidth}px`;
+        canvas.style.height = `${canvasHeight}px`;
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        drawDottedSurface();
     }
 
-    // Inicializar Partículas
-    function initParticles() {
-        particles = [];
-        for (let i = 0; i < maxParticles; i++) {
-            particles.push(new Particle());
-        }
-    }
-    initParticles();
+    function drawDottedSurface() {
+        if (!canvasWidth || !canvasHeight) return;
 
-    // Animación
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
         const isDark = !body.classList.contains('light-theme');
+        const baseColor = isDark ? [56, 214, 255] : [2, 132, 199];
 
-        particles.forEach(p => {
-            p.update();
-            p.draw();
-        });
+        for (let y = dotSettings.spacing / 2; y < canvasHeight; y += dotSettings.spacing) {
+            for (let x = dotSettings.spacing / 2; x < canvasWidth; x += dotSettings.spacing) {
+                const distance = Math.hypot(x - pointer.x, y - pointer.y);
+                const intensity = pointer.active ? Math.max(0, 1 - distance / dotSettings.influence) : 0;
+                const radius = dotSettings.size + intensity * 2.5;
+                const alpha = (isDark ? 0.11 : 0.08) * dotSettings.opacity + intensity * 0.5;
+                const offsetX = intensity * (x - pointer.x) * 0.025;
+                const offsetY = intensity * (y - pointer.y) * 0.025;
 
-        // Dibujar líneas de conexión
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < connectionDistance) {
-                    const alpha = (1 - dist / connectionDistance) * 0.15;
-                    ctx.strokeStyle = isDark ? `rgba(0, 229, 255, ${alpha})` : `rgba(2, 132, 199, ${alpha})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
-            }
-
-            // Conexión con el mouse
-            if (mouse.x !== null && mouse.y !== null) {
-                const dx = particles[i].x - mouse.x;
-                const dy = particles[i].y - mouse.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < connectionDistance + 30) {
-                    const alpha = (1 - dist / (connectionDistance + 30)) * 0.25;
-                    ctx.strokeStyle = isDark ? `rgba(0, 229, 255, ${alpha})` : `rgba(2, 132, 199, ${alpha})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                }
+                ctx.fillStyle = `rgba(${baseColor[0]}, ${baseColor[1]}, ${baseColor[2]}, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(x + offsetX, y + offsetY, radius, 0, Math.PI * 2);
+                ctx.fill();
             }
         }
-
-        requestAnimationFrame(animateParticles);
     }
+
+    function requestDottedRedraw() {
+        if (animatedFrame) return;
+        animatedFrame = requestAnimationFrame(() => {
+            drawDottedSurface();
+            animatedFrame = null;
+        });
+    }
+
     if (!prefersReducedMotion) {
-        animateParticles();
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        window.addEventListener('pointermove', (event) => {
+            pointer = { x: event.clientX, y: event.clientY, active: true };
+            requestDottedRedraw();
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+            pointer.active = false;
+            requestDottedRedraw();
+        });
     } else {
         canvas.style.display = 'none';
     }

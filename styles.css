@@ -78,7 +78,7 @@ ul {
     list-style: none;
 }
 
-/* Canvas de Partículas */
+/* Dotted Surface: capa decorativa de datos */
 #particleCanvas {
     position: fixed;
     top: 0;
@@ -87,7 +87,13 @@ ul {
     height: 100vh;
     z-index: 0;
     pointer-events: none; /* Deja pasar clicks al contenido */
-    opacity: 0.6;
+    opacity: 0.78;
+    mix-blend-mode: screen;
+}
+
+body.light-theme #particleCanvas {
+    mix-blend-mode: multiply;
+    opacity: 0.52;
 }
 
 /* Contenedor Común */
