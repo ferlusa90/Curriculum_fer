@@ -138,20 +138,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ---------------------------------------------------------
-    // 3.1 PROFUNDIDAD SUAVE EN EL PANEL DE DATOS 3D
+    // 3.1 CEREBRO DIGITAL - REPRODUCCIÓN RESPONSABLE DEL VIDEO
     // ---------------------------------------------------------
-    const heroDataLab = document.getElementById('heroDataLab');
-    if (heroDataLab && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-        heroDataLab.addEventListener('pointermove', (event) => {
-            const bounds = heroDataLab.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            heroDataLab.style.transform = `rotateX(${-y * 4}deg) rotateY(${x * 5}deg)`;
-        });
+    const brainFilm = document.querySelector('.brain-film');
+    if (brainFilm) {
+        if (prefersReducedMotion) {
+            brainFilm.pause();
+        } else {
+            const brainObserver = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    brainFilm.play().catch(() => undefined);
+                } else {
+                    brainFilm.pause();
+                }
+            }, { threshold: 0.12 });
 
-        heroDataLab.addEventListener('pointerleave', () => {
-            heroDataLab.style.transform = '';
-        });
+            brainObserver.observe(brainFilm);
+        }
     }
 
     // ---------------------------------------------------------
