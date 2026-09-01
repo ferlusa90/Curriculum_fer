@@ -74,8 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotSettings = { spacing: 24, size: 1.15, opacity: 0.8, influence: 220 };
     let canvasWidth = 0;
     let canvasHeight = 0;
-    let pointer = { x: -9999, y: -9999, active: false };
+    let pointer = { x: -9999, y: -9999, active: false, strength: 0 };
     let animatedFrame = null;
+    let touchFadeFrame = null;
 
     // Canvas nítido en pantallas de alta densidad, sin cargar librerías 3D.
     function resizeCanvas() {
@@ -100,7 +101,9 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let y = dotSettings.spacing / 2; y < canvasHeight; y += dotSettings.spacing) {
             for (let x = dotSettings.spacing / 2; x < canvasWidth; x += dotSettings.spacing) {
                 const distance = Math.hypot(x - pointer.x, y - pointer.y);
-                const intensity = pointer.active ? Math.max(0, 1 - distance / dotSettings.influence) : 0;
+                const intensity = pointer.active
+                    ? Math.max(0, 1 - distance / dotSettings.influence) * pointer.strength
+                    : 0;
                 const radius = dotSettings.size + intensity * 2.5;
                 const alpha = (isDark ? 0.11 : 0.08) * dotSettings.opacity + intensity * 0.5;
                 const offsetX = intensity * (x - pointer.x) * 0.025;
@@ -122,17 +125,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function activateDottedSurface(clientX, clientY) {
+        if (touchFadeFrame) {
+            cancelAnimationFrame(touchFadeFrame);
+            touchFadeFrame = null;
+        }
+
+        pointer = { x: clientX, y: clientY, active: true, strength: 1 };
+        requestDottedRedraw();
+    }
+
+    function deactivateDottedSurface() {
+        pointer = { ...pointer, active: false, strength: 0 };
+        requestDottedRedraw();
+    }
+
+    // En pantallas táctiles conserva un breve halo al levantar el dedo.
+    function fadeTouchSurface() {
+        const startedAt = performance.now();
+        const duration = 360;
+
+        function fadeFrame(timestamp) {
+            const progress = Math.min((timestamp - startedAt) / duration, 1);
+            pointer.strength = 1 - progress;
+            pointer.active = progress < 1;
+            drawDottedSurface();
+
+            if (progress < 1) {
+                touchFadeFrame = requestAnimationFrame(fadeFrame);
+            } else {
+                touchFadeFrame = null;
+            }
+        }
+
+        if (touchFadeFrame) cancelAnimationFrame(touchFadeFrame);
+        touchFadeFrame = requestAnimationFrame(fadeFrame);
+    }
+
+    function handleTouchSurface(event) {
+        const touch = event.touches[0];
+        if (!touch) return;
+        activateDottedSurface(touch.clientX, touch.clientY);
+    }
+
     if (!prefersReducedMotion) {
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas, { passive: true });
         window.addEventListener('pointermove', (event) => {
-            pointer = { x: event.clientX, y: event.clientY, active: true };
-            requestDottedRedraw();
+            if (event.pointerType === 'touch') return;
+            activateDottedSurface(event.clientX, event.clientY);
         }, { passive: true });
-        window.addEventListener('pointerleave', () => {
-            pointer.active = false;
-            requestDottedRedraw();
-        });
+        window.addEventListener('pointerleave', deactivateDottedSurface);
+        window.addEventListener('touchstart', handleTouchSurface, { passive: true });
+        window.addEventListener('touchmove', handleTouchSurface, { passive: true });
+        window.addEventListener('touchend', (event) => {
+            if (event.touches.length) {
+                handleTouchSurface(event);
+            } else {
+                fadeTouchSurface();
+            }
+        }, { passive: true });
+        window.addEventListener('touchcancel', deactivateDottedSurface, { passive: true });
     } else {
         canvas.style.display = 'none';
     }
