@@ -350,9 +350,9 @@
                                     <h3>Desarrollador de Soluciones de IA, Datos y Software Comercial</h3>
                                     <h4>Consultoría Independiente & Desarrollo de Productos | Santiago del Estero</h4>
                                     <ul>
-                                        <li><strong>Sistemas Operativos y POS en Producción:</strong> Diseño y despliegue de plataformas a medida como <em>Roger Motopartes POS</em> (639 SKU precargados, tarifas minorista/taller y cuentas corrientes), <em>Verdulería Cataño</em> (auditoría multi-sucursal en Next.js y Prisma) y <em>AM Hogar</em> (tienda de dropshipping con API de pedidos, sincronización de catálogo y gestión de comisiones).</li>
-                                        <li><strong>Inteligencia Artificial, Visión y Automatización:</strong> Creación de <em>Docentia EduAssist AI</em> (asistente pedagógico en Telegram con RAG que genera documentos Word/PPTX), sistema de visión artificial con <em>YOLOv8</em> para canchas de pádel y pipelines de NLP/Scraping y predicción cripto (<em>Telebitcoin</em>).</li>
-                                        <li><strong>Capacitación y Adopción Tecnológica:</strong> Acompañamiento presencial y entrenamiento directo a dueños y operarios sin conocimientos técnicos previos, logrando un 100% de adopción operativa.</li>
+                                        <li>Desarrollo de sistemas comerciales para <em>Roger Motopartes</em> (ventas, caja e inventario), <em>Verdulería Cataño</em> (auditoría multi-sucursal), <em>AM Hogar</em> (catálogo y pedidos) y <em>Esencial Estética Avanzada</em> (reservas y agenda).</li>
+                                        <li>Desarrollo de <em>Docentia</em>, un asistente docente en Telegram con RAG y exportación a Word y PowerPoint, y prototipos de visión por computadora y automatización de reportes.</li>
+                                        <li>Capacitación presencial a dueños y operarios para incorporar los sistemas a su trabajo diario.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -475,23 +475,192 @@
                 </div>
 
                 <div class="projects-grid">
+                    <!-- Minería de Datos en Streaming -->
+                    <div class="project-card" id="proyecto-mineria-streaming">
+                        <div class="project-header">
+                            <span class="project-tag">CIENCIA DE DATOS</span>
+                            <div class="project-links">
+                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub" aria-label="Ver código de Minería de Datos en GitHub"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Minería de Datos en Streaming · Limpieza, análisis exploratorio y PCA</h3>
+                            <p class="project-summary">
+                                Proyecto integrador de Minería de Datos I y II. Limpieza reproducible de datos de usuarios de una plataforma de streaming, análisis exploratorio (EDA) y reducción de dimensionalidad mediante PCA.
+                            </p>
+
+                            <!-- Interactive Pipeline Flowchart inside the card -->
+                            <div class="interactive-flowchart">
+                                <div class="flow-step" data-step="1">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                    <span>Inspección</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="2">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-filter"></i></div>
+                                    <span>Limpieza</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="3">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-compress"></i></div>
+                                    <span>PCA</span>
+                                </div>
+                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                                <div class="flow-step" data-step="4">
+                                    <div class="flow-step-icon"><i class="fa-solid fa-display"></i></div>
+                                    <span>Dashboard</span>
+                                </div>
+                            </div>
+
+                            <!-- Hidden details toggled by JS -->
+                            <div class="project-detail-panel" id="detail-mining">
+                                <p class="detail-subtitle">Resultados en la muestra</p>
+                                <ul>
+                                    <li>La limpieza conservó el <strong>98,04 %</strong> de los registros (8.000 de 8.160) mediante deduplicación e imputación documentadas.</li>
+                                    <li>El análisis exploratorio comparó el consumo y los tickets de soporte por plan.</li>
+                                    <li>Dos componentes de PCA retuvieron el <strong>66,94 % de la varianza</strong> de las variables estandarizadas.</li>
+                                </ul>
+                            </div>
+
+                            <button class="btn-toggle-details" data-target="detail-mining">Ver Detalles del Pipeline</button>
+                            <div class="project-actions">
+                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver notebooks y metodología</a>
+                                <a href="assets/informes/informe-final-mineria-de-datos.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Ver informe final</a>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">ETL</span>
+                            <span class="tech-badge">PCA</span>
+                            <span class="tech-badge">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <!-- Power BI · CO₂ vehicular -->
+                    <div class="project-card" id="proyecto-power-bi">
+                        <div class="project-header">
+                            <span class="project-tag">BUSINESS INTELLIGENCE</span>
+                            <div class="project-links">
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer" title="Ver en GitHub" aria-label="Ver proyecto Power BI en GitHub"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Power BI · CO₂ de escape en el catálogo vehicular de EE. UU. (2015–2026)</h3>
+                            <p class="project-summary">
+                                Dashboard interactivo sobre 15.455 configuraciones vehiculares del catálogo oficial DOE/EPA. Compara emisiones de escape en gramos de CO₂ por milla. Reconstruí la clasificación de motorizaciones y validé los indicadores DAX desde un clon limpio.
+                            </p>
+                            <div class="system-stats-box">
+                                <div class="sys-stat">
+                                    <span class="sys-num">15.455</span>
+                                    <span class="sys-txt">Configuraciones EPA</span>
+                                </div>
+                                <div class="sys-stat">
+                                    <span class="sys-num">DAX</span>
+                                    <span class="sys-txt">Medidas de CO₂</span>
+                                </div>
+                            </div>
+                            <div class="project-detail-panel" id="detail-powerbi-co2">
+                                <p class="detail-subtitle">Qué podés explorar</p>
+                                <ul>
+                                    <li><strong>Resumen:</strong> Media, mediana, máximos, evolución por año-modelo y proporción eléctrica dentro del catálogo.</li>
+                                    <li><strong>Comparación:</strong> Tasas por marca con tamaño de muestra y dispersión. Comparación por motorización dentro de una misma clase y año-modelo.</li>
+                                    <li><strong>Detalle:</strong> Filtros de marca y modelo, máxima emisión bajo selección y tabla de configuraciones con ID EPA.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-toggle-details" data-target="detail-powerbi-co2">Ver detalles del análisis</button>
+                            <div class="project-actions">
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código y metodología</a>
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science/blob/main/docs/Informe%20CO2%20vehicular.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Ver informe en PDF</a>
+                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science/blob/main/docs/analisis.md" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Ver hallazgos</a>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Power BI</span>
+                            <span class="tech-badge">DAX</span>
+                            <span class="tech-badge">Power Query</span>
+                            <span class="tech-badge">Data Storytelling</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Roger Motopartes POS (Proyectos de Negocios) -->
+                    <div class="project-card" id="proyecto-roger">
+                        <div class="project-header">
+                            <span class="project-tag">SISTEMA POS & INVENTARIO</span>
+                            <div class="project-links">
+                                <span class="badge-lock" title="Implementación comercial en local"><i class="fa-solid fa-store"></i> En Comercio</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Roger Motopartes · Ventas, caja e inventario</h3>
+                            <p class="project-summary">
+                                Desarrollé un sistema de punto de venta para un comercio de repuestos. Integra ventas de mostrador, movimientos de inventario y arqueo de caja, con tarifas diferenciadas para clientes minoristas y talleres.
+                            </p>
+                            <div class="project-detail-panel" id="detail-stock">
+                                <ul>
+                                    <li>El <strong>mostrador</strong> permite buscar repuestos por código o nombre, seleccionar tarifas y emitir tickets y presupuestos.</li>
+                                    <li>El <strong>inventario</strong> registra entradas por compras, salidas por ventas y ajustes. El arqueo separa ingresos por medio de pago.</li>
+                                    <li>La <strong>edición local</strong> guarda las operaciones en SQLite y puede registrar ventas sin Internet.</li>
+                                </ul>
+                            </div>
+                            <button class="btn-toggle-details" data-target="detail-stock">Ver Detalles del Sistema</button>
+                            <div class="project-actions">
+                                <a href="https://rogermotos.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Visitar el sistema</a>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">Python API</span>
+                            <span class="tech-badge">SQLite</span>
+                            <span class="tech-badge">Capacitación In-Situ</span>
+                        </div>
+                    </div>
+
+                    <!-- Esencial Estética Avanzada -->
+                    <div class="project-card" id="proyecto-esencial-estetica">
+                        <div class="project-header">
+                            <span class="project-tag">DESARROLLO WEB & TURNOS</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Esencial Estética Avanzada · Reservas y agenda</h3>
+                            <p class="project-summary">
+                                Desarrollé un sitio de reservas para un centro de estética y un panel interno para organizar la agenda, los profesionales y los tratamientos.
+                            </p>
+
+                            <div class="project-detail-panel" id="detail-esencial">
+                                <ul>
+                                    <li>El sitio permite consultar tratamientos y solicitar turnos. La API valida la fecha, el tratamiento y el profesional antes de registrar la solicitud.</li>
+                                    <li>El panel restringe funciones por rol y registra cambios para auditoría.</li>
+                                </ul>
+                            </div>
+
+                            <button class="btn-toggle-details" data-target="detail-esencial">Ver cómo funciona</button>
+                            <div class="project-actions">
+                                <a href="https://esencial-estetica-avanzada.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Visitar sitio de reservas</a>
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <span class="tech-badge">React · TypeScript</span>
+                            <span class="tech-badge">Firebase · Firestore</span>
+                            <span class="tech-badge">Vercel</span>
+                        </div>
+                    </div>
+
                     <!-- Project 1: IOSEP Auditoría Inteligente con ML (Tecnicatura en Ciencia de Datos e IA) -->
                     <div class="project-card">
                         <div class="project-header">
                             <span class="project-tag">MACHINE LEARNING & SALUD</span>
                             <div class="project-links">
-                                <span class="badge-lock" title="Auditoría de Datos de Salud"><i class="fa-solid fa-shield-halved"></i> Caso Real IOSEP</span>
+                                <span class="badge-lock"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Proyecto académico</span>
                             </div>
                         </div>
                         <div class="project-body">
-                            <h3>IOSEP: Auditoría Médica & Detección de Anomalías con IA</h3>
+                            <h3>IOSEP · Análisis de gasto y detección de anomalías</h3>
                             <p class="project-summary">
-                                Plataforma interactiva de auditoría inteligente para la obra social provincial IOSEP (período comparable 2017–2025) que detecta desvíos de facturación, sobreprecios en medicamentos y patrones epidemiológicos.
+                                Proyecto académico de análisis del gasto de la obra social provincial IOSEP. Incluye un tablero exploratorio y un modelo no supervisado para señalar valores atípicos que pueden requerir revisión.
                             </p>
                             <div class="system-stats-box">
                                 <div class="sys-stat">
                                     <span class="sys-num">2017-25</span>
-                                    <span class="sys-txt">Serie Auditada</span>
+                                    <span class="sys-txt">Período analizado</span>
                                 </div>
                                 <div class="sys-stat">
                                     <span class="sys-num">ML</span>
@@ -499,11 +668,10 @@
                                 </div>
                             </div>
                             <div class="project-detail-panel" id="detail-iosep">
-                                <p class="detail-subtitle">Hallazgos y Arquitectura Analítica:</p>
+                                <p class="detail-subtitle">Metodología</p>
                                 <ul>
-                                    <li><strong>Detección no supervisada (Isolation Forest):</strong> Identificación automática de anomalías severas en precios unitarios y consumos de medicamentos críticos (ej. detección del caso <em>Heparinox</em>).</li>
-                                    <li><strong>Inteligencia Epidemiológica:</strong> Mapeo geográfico y segmentación de pacientes con diabetes (Fases 1 y 2) y patologías oncológicas en toda la provincia.</li>
-                                    <li><strong>Tablero Ejecutivo:</strong> Visualización dinámica en Streamlit y Plotly para soporte directo a la toma de decisiones de auditoría médica.</li>
+                                    <li>Exploración de precios unitarios y consumo de medicamentos mediante <strong>Isolation Forest</strong>.</li>
+                                    <li>Visualización de indicadores agregados en <strong>Streamlit y Plotly</strong> para orientar la revisión.</li>
                                 </ul>
                             </div>
                             <button class="btn-toggle-details" data-target="detail-iosep">Ver Detalles del Modelo</button>
@@ -513,47 +681,6 @@
                             <span class="tech-badge">Scikit-learn</span>
                             <span class="tech-badge">Isolation Forest</span>
                             <span class="tech-badge">Streamlit & Plotly</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Roger Motopartes POS (Proyectos de Negocios) -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-tag">SISTEMA POS & INVENTARIO</span>
-                            <div class="project-links">
-                                <span class="badge-lock" title="Implementación comercial en local"><i class="fa-solid fa-store"></i> En Comercio</span>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3>Roger Motopartes — Sistema POS & Stock Inteligente</h3>
-                            <p class="project-summary">
-                                Sistema de Punto de Venta (POS) de mostrador ultra-rápido y gestión de inventario con 639 repuestos precargados (SKU), doble lista de precios (Minorista / Taller Mecánico) y capacitación directa al personal.
-                            </p>
-                            <div class="system-stats-box">
-                                <div class="sys-stat">
-                                    <span class="sys-num">639</span>
-                                    <span class="sys-txt">SKUs Activos</span>
-                                </div>
-                                <div class="sys-stat">
-                                    <span class="sys-num">100%</span>
-                                    <span class="sys-txt">Adopción Staff</span>
-                                </div>
-                            </div>
-                            <div class="project-detail-panel" id="detail-stock">
-                                <p class="detail-subtitle">Implementación y Resultados:</p>
-                                <ul>
-                                    <li><strong>Mostrador Ágil:</strong> Buscador instantáneo por código/nombre, selector automático de tarifa Gremio (-10% talleres) y emisión de presupuestos o tickets térmicos con envío directo por WhatsApp.</li>
-                                    <li><strong>Finanzas y Cuentas Corrientes:</strong> Arqueo de caja diaria por método de pago (efectivo, transferencia, tarjeta) y seguimiento de saldos de talleres.</li>
-                                    <li><strong>Red Local y Docker:</strong> Servidor Python REST API + SQLite accesible desde celulares y PCs del local vía Wi-Fi.</li>
-                                </ul>
-                            </div>
-                            <button class="btn-toggle-details" data-target="detail-stock">Ver Detalles del Sistema</button>
-                        </div>
-                        <div class="project-footer">
-                            <span class="tech-badge">Python API</span>
-                            <span class="tech-badge">SQLite</span>
-                            <span class="tech-badge">Docker</span>
-                            <span class="tech-badge">Capacitación In-Situ</span>
                         </div>
                     </div>
 
@@ -573,7 +700,7 @@
                             <div class="project-detail-panel" id="detail-docentia">
                                 <p class="detail-subtitle">Funciones del asistente</p>
                                 <ul>
-                                    <li><strong>Docentia (EduAssist AI):</strong> Bot de Telegram que transcribe audios docentes, consulta diseños curriculares mediante <em>RAG</em> (Vector Stores / Gemini / OpenAI) y genera en segundos exámenes con rúbrica, planificaciones y archivos descargables Word (<code>.docx</code>) y PowerPoint (<code>.pptx</code>).</li>
+                                    <li>El bot recibe consultas por texto o audio, puede consultar diseños curriculares mediante <strong>RAG</strong> y genera evaluaciones con rúbrica, planificaciones y materiales en Word o PowerPoint.</li>
                                 </ul>
                             </div>
                             <button class="btn-toggle-details" data-target="detail-docentia">Ver cómo funciona</button>
@@ -642,78 +769,25 @@
                         </div>
                     </div>
 
-                    <!-- Project 6: Power BI CO2 Emissions Dashboard (Proyectos Github) -->
+                    <!-- Cámara Pádel -->
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-tag">BUSINESS INTELLIGENCE</span>
-                            <div class="project-links">
-                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer" title="Ver en GitHub" aria-label="Ver proyecto Power BI en GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
+                            <span class="project-tag">VISIÓN POR COMPUTADORA</span>
                         </div>
                         <div class="project-body">
-                            <h3>Power BI · CO₂ de escape en el catálogo vehicular de EE. UU. (2015–2026)</h3>
+                            <h3>Cámara Pádel · Detección de gestos</h3>
                             <p class="project-summary">
-                                Dashboard interactivo sobre 15.455 configuraciones vehiculares del catálogo oficial DOE/EPA. Compara emisiones de escape en gramos de CO₂ por milla. Reconstruí la clasificación de motorizaciones y validé los indicadores DAX desde un clon limpio.
+                                Prototipo de visión por computadora que estima la postura de los jugadores y guarda un clip cuando detecta un gesto configurado.
                             </p>
-                            <div class="system-stats-box">
-                                <div class="sys-stat">
-                                    <span class="sys-num">15.455</span>
-                                    <span class="sys-txt">Configuraciones EPA</span>
-                                </div>
-                                <div class="sys-stat">
-                                    <span class="sys-num">DAX</span>
-                                    <span class="sys-txt">Medidas de CO₂</span>
-                                </div>
-                            </div>
-                            <div class="project-detail-panel" id="detail-powerbi-co2">
-                                <p class="detail-subtitle">Qué podés explorar</p>
+                            <div class="project-detail-panel" id="detail-padel">
                                 <ul>
-                                    <li><strong>Resumen:</strong> Media, mediana, máximos, evolución por año-modelo y proporción eléctrica dentro del catálogo.</li>
-                                    <li><strong>Comparación:</strong> Tasas por marca con tamaño de muestra y dispersión. Comparación por motorización dentro de una misma clase y año-modelo.</li>
-                                    <li><strong>Detalle:</strong> Filtros de marca y modelo, máxima emisión bajo selección y tabla de configuraciones con ID EPA.</li>
+                                    <li><strong>OpenCV</strong> procesa el video y <strong>YOLOv8 Pose</strong> estima los puntos del cuerpo que usa la regla de detección.</li>
                                 </ul>
                             </div>
-                            <button class="btn-toggle-details" data-target="detail-powerbi-co2">Ver detalles del análisis</button>
-                            <div class="project-actions">
-                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código y metodología</a>
-                                <a href="https://github.com/ferlusa90/Portfolio-Data-Science/blob/main/docs/Informe%20CO2%20vehicular.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Ver informe en PDF</a>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <span class="tech-badge">Power BI</span>
-                            <span class="tech-badge">DAX</span>
-                            <span class="tech-badge">Power Query</span>
-                            <span class="tech-badge">Data Storytelling</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 7: Computer Vision YOLOv8 & Clonación de Voz / Whisper IA -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-tag">COMPUTER VISION & AUDIO IA</span>
-                            <div class="project-links">
-                                <span class="badge-lock" title="Modelos de Visión y Voz"><i class="fa-solid fa-eye"></i> Deep Learning</span>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3>Cámara Pádel (YOLOv8) & Laboratorio de Voz / LLMs</h3>
-                            <p class="project-summary">
-                                Soluciones de Deep Learning multimodal: captura deportiva inteligente en tiempo real mediante visión por computadora, transcripción masiva con Whisper y clonación de voz neuronal.
-                            </p>
-                            <div class="project-detail-panel" id="detail-vision-voice">
-                                <p class="detail-subtitle">Innovación Técnica:</p>
-                                <ul>
-                                    <li><strong>Cámara Pádel con YOLOv8:</strong> Conexión RTSP multihilo a cámaras IP con OpenCV y estimación de pose (<code>yolov8n-pose.pt</code>) para detectar jugadores, reconocer gestos en cancha y guardar clips destacados automáticamente.</li>
-                                    <li><strong>Asistente Multimodal y Clonación de Voz:</strong> Pipeline de datos conversacionales para fine-tuning de LLMs locales (Ollama / LoRA) y síntesis de voz neuronal (XTTS / OmniVoice).</li>
-                                    <li><strong>Transcriptor de Incubadora:</strong> Automatización por lotes con OpenAI Whisper y FFmpeg para transcribir 12 módulos completos de formación emprendedora.</li>
-                                </ul>
-                            </div>
-                            <button class="btn-toggle-details" data-target="detail-vision-voice">Ver Detalles de IA</button>
+                            <button class="btn-toggle-details" data-target="detail-padel">Ver implementación</button>
                         </div>
                         <div class="project-footer">
                             <span class="tech-badge">YOLOv8 & OpenCV</span>
-                            <span class="tech-badge">OpenAI Whisper</span>
-                            <span class="tech-badge">XTTS / LoRA</span>
                             <span class="tech-badge">Python</span>
                         </div>
                     </div>
@@ -721,22 +795,21 @@
                     <!-- Project 8: Telebitcoin, Inteligencia de Noticias NLP & Lead Scoring -->
                     <div class="project-card">
                         <div class="project-header">
-                            <span class="project-tag">NLP, SCRAPING & FINTECH</span>
+                            <span class="project-tag">AUTOMATIZACIÓN Y ANÁLISIS DE TEXTO</span>
                             <div class="project-links">
                                 <span class="badge-lock" title="Pipelines Automatizados"><i class="fa-solid fa-chart-line"></i> Automatización</span>
                             </div>
                         </div>
                         <div class="project-body">
-                            <h3>Telebitcoin AI, Monitor de Noticias NLP & Lead Scoring</h3>
+                            <h3>Monitoreo y análisis de texto</h3>
                             <p class="project-summary">
-                                Motores automatizados de extracción y análisis de texto en tiempo real para predicción de mercado cripto, monitoreo periodístico regional y priorización comercial de clientes potenciales.
+                                Tres proyectos de automatización para recopilar información, resumir noticias y priorizar consultas comerciales.
                             </p>
                             <div class="project-detail-panel" id="detail-nlp-scraping">
-                                <p class="detail-subtitle">Pipelines en Producción:</p>
                                 <ul>
-                                    <li><strong>Telebitcoin Predictor:</strong> Recolecta señales de Telegram (Telethon), portales cripto e indicadores técnicos de TradingView (RSI, MACD, EMAs en 15m/1h/4h/1d), generando reportes predictivos con Gemini/OpenAI.</li>
-                                    <li><strong>Inteligencia de Noticias Santiagueñas:</strong> Web scraping periódico (RSS + BeautifulSoup) con NLP para resumir artículos en 3 líneas, extraer entidades, medir sentimiento y puntuar urgencia (0–100).</li>
-                                    <li><strong>Lead Scoring de Webinars:</strong> Análisis heurístico y con Regex en Pandas sobre miles de mensajes en vivo para detectar intención de compra y dolores de negocio.</li>
+                                    <li><strong>Telebitcoin</strong> reúne información de Telegram, sitios web y TradingView, elimina duplicados con SQLite y genera reportes de monitoreo.</li>
+                                    <li>El <strong>Monitor de Noticias</strong> recolecta artículos de medios santiagueños con RSS y BeautifulSoup, extrae entidades y genera resúmenes.</li>
+                                    <li>El <strong>Lead Scoring de Webinars</strong> aplica reglas de texto con pandas para clasificar preguntas, señales de inscripción y necesidades mencionadas por los asistentes.</li>
                                 </ul>
                             </div>
                             <button class="btn-toggle-details" data-target="detail-nlp-scraping">Ver Flujo de Datos</button>
@@ -744,123 +817,13 @@
                         <div class="project-footer">
                             <span class="tech-badge">NLP & Regex</span>
                             <span class="tech-badge">BeautifulSoup & Telethon</span>
-                            <span class="tech-badge">TradingView API</span>
-                            <span class="tech-badge">Gemini AI</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 9: Data Mining Pipeline (Existing Project 1 preserved) -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-tag">CIENCIA DE DATOS</span>
-                            <div class="project-links">
-                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub" aria-label="Ver código de Minería de Datos en GitHub"><i class="fa-brands fa-github"></i></a>
-                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" rel="noopener noreferrer" title="Ver aplicación en Streamlit" aria-label="Ver aplicación de Minería de Datos"><i class="fa-solid fa-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3>Minería de Datos en Streaming: limpieza, análisis exploratorio y PCA</h3>
-                            <p class="project-summary">
-                                Proyecto integrador de Minería de Datos I y II. Limpieza reproducible de datos de usuarios de una plataforma de streaming, análisis exploratorio (EDA) y reducción de dimensionalidad mediante PCA.
-                            </p>
-                            
-                            <!-- Interactive Pipeline Flowchart inside the card -->
-                            <div class="interactive-flowchart">
-                                <div class="flow-step" data-step="1">
-                                    <div class="flow-step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                                    <span>Inspección</span>
-                                </div>
-                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                                <div class="flow-step" data-step="2">
-                                    <div class="flow-step-icon"><i class="fa-solid fa-filter"></i></div>
-                                    <span>Limpieza</span>
-                                </div>
-                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                                <div class="flow-step" data-step="3">
-                                    <div class="flow-step-icon"><i class="fa-solid fa-compress"></i></div>
-                                    <span>PCA</span>
-                                </div>
-                                <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                                <div class="flow-step" data-step="4">
-                                    <div class="flow-step-icon"><i class="fa-solid fa-display"></i></div>
-                                    <span>Dashboard</span>
-                                </div>
-                            </div>
-                            
-                            <!-- Hidden details toggled by JS -->
-                            <div class="project-detail-panel" id="detail-mining">
-                                <p class="detail-subtitle">Métricas de Impacto:</p>
-                                <ul>
-                                    <li>Reducción y limpieza: de 8160 a 8000 registros depurados (Retención de 98.04%).</li>
-                                    <li>Calidad final: 0 nulos, 0 duplicados exactos y 0 identificadores de usuario repetidos.</li>
-                                    <li>Estrategia sin pérdida ciega: Selección con lógica de calidad (login reciente, cercanía al consumo típico).</li>
-                                    <li>Herramientas: Python, pandas, scikit-learn (StandardScaler y PCA) y Streamlit.</li>
-                                </ul>
-                            </div>
-                            
-                            <button class="btn-toggle-details" data-target="detail-mining">Ver Detalles del Pipeline</button>
-                            <div class="project-actions">
-                                <a href="https://github.com/ferlusa90/mineria_de_datos_TF" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código</a>
-                                <a href="https://mineriadedatostf-a4hvlnmrwzjjvazcprcx7q.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Ver demo</a>
-                                <a href="assets/informes/informe-final-mineria-de-datos.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Ver informe final</a>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">ETL</span>
-                            <span class="tech-badge">PCA</span>
-                            <span class="tech-badge">Streamlit</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 10: Web Development & Turnos (Dra. Gimenez, Esencial Estética, Fincacho) -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <span class="project-tag">DESARROLLO WEB & TURNOS</span>
-                            <div class="project-links">
-                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub" aria-label="Ver código del sitio web en GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3>Plataformas Web & Sistemas de Turnos (Salud y Estética)</h3>
-                            <p class="project-summary">
-                                Diseño y desarrollo de sitios web de alta conversión y plataformas de gestión de turnos en tiempo real: Dra. Gimena Giménez (Oftalmología), Esencial Estética Avanzada y Fincacho.
-                            </p>
-                            
-                            <div class="project-preview-box">
-                                <div class="snellen-preview">
-                                    <span class="snellen-letter">E</span>
-                                    <span class="snellen-letter blurred">F P</span>
-                                    <span class="snellen-letter blurred">T O Z</span>
-                                </div>
-                                <div class="preview-text">Diseño UX con Loader Snellen & Reservas Cloud</div>
-                            </div>
-
-                            <div class="project-detail-panel" id="detail-web">
-                                <p class="detail-subtitle">Características de los Desarrollos:</p>
-                                <ul>
-                                    <li><strong>Dra. Gimena Giménez:</strong> Landing page médica con animación interactiva Snellen Chart Loader, slider de tratamientos y conversión directa a WhatsApp.</li>
-                                    <li><strong>Esencial Estética Avanzada:</strong> Aplicación web en React, TypeScript y Firebase (Auth & Firestore) para reserva de turnos online y panel administrativo con rutas protegidas.</li>
-                                    <li><strong>Fincacho:</strong> Portal web moderno desarrollado con Next.js y arquitectura escalable en componentes.</li>
-                                </ul>
-                            </div>
-                            
-                            <button class="btn-toggle-details" data-target="detail-web">Ver Detalles Técnicos</button>
-                            <div class="project-actions">
-                                <a href="https://github.com/ferlusa90/paginas_web" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver código</a>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <span class="tech-badge">React & Next.js</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">TailwindCSS</span>
-                            <span class="tech-badge">UX/UI</span>
+                            <span class="tech-badge">pandas · SQLite</span>
                         </div>
                     </div>
 
                 </div>
             </div>
-        </section>
+</section>
 
 
         <!-- QR Code & Mobile CV Card Section -->
