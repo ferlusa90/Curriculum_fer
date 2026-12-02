@@ -350,7 +350,7 @@
                                     <h3>Desarrollador de Soluciones de IA, Datos y Software Comercial</h3>
                                     <h4>Consultoría Independiente & Desarrollo de Productos | Santiago del Estero</h4>
                                     <ul>
-                                        <li><strong>Sistemas Comerciales y POS en Producción:</strong> Diseño y despliegue de plataformas a medida como <em>Roger Motopartes POS</em> (639 SKU precargados, tarifas minorista/taller y cuentas corrientes), <em>Verdulería Cataño</em> (auditoría multi-sucursal en Next.js y Prisma) y <em>AM Hogar</em> (tienda online con pedidos por WhatsApp y portal de promotores).</li>
+                                        <li><strong>Sistemas Operativos y POS en Producción:</strong> Diseño y despliegue de plataformas a medida como <em>Roger Motopartes POS</em> (639 SKU precargados, tarifas minorista/taller y cuentas corrientes), <em>Verdulería Cataño</em> (auditoría multi-sucursal en Next.js y Prisma) y <em>AM Hogar</em> (tienda de dropshipping con API de pedidos, sincronización de catálogo y gestión de comisiones).</li>
                                         <li><strong>Inteligencia Artificial, Visión y Automatización:</strong> Creación de <em>Docentia EduAssist AI</em> (asistente pedagógico en Telegram con RAG que genera documentos Word/PPTX), sistema de visión artificial con <em>YOLOv8</em> para canchas de pádel y pipelines de NLP/Scraping y predicción cripto (<em>Telebitcoin</em>).</li>
                                         <li><strong>Capacitación y Adopción Tecnológica:</strong> Acompañamiento presencial y entrenamiento directo a dueños y operarios sin conocimientos técnicos previos, logrando un 100% de adopción operativa.</li>
                                     </ul>
@@ -584,7 +584,7 @@
                         </div>
                     </div>
 
-                    <!-- Verdulería Cataño -->
+                    <!-- Project 5: Verdulería Cataño -->
                     <div class="project-card">
                         <div class="project-header">
                             <span class="project-tag">FULL-STACK & AUDITORÍA</span>
@@ -593,9 +593,9 @@
                             </div>
                         </div>
                         <div class="project-body">
-                            <h3>Verdulería Cataño · Auditoría multi-sucursal</h3>
+                            <h3>Verdulería Cataño (Multi-Sucursal)</h3>
                             <p class="project-summary">
-                                Sistema de auditoría de ingresos para verdulería, carnicería y rotisería, con carga desde celulares y permisos por rol.
+                                Sistema <em>mobile-first</em> de auditoría de ingresos para verdulería, carnicería y rotisería, con registro de cambios.
                             </p>
                             <div class="project-detail-panel" id="detail-catano">
                                 <p class="detail-subtitle">Impacto en el Negocio:</p>
@@ -603,7 +603,7 @@
                                     <li><strong>Verdulería, Carnicería y Rotisería Cataño:</strong> Reemplazo de planillas en papel por carga móvil con permisos por rol (Admin, Encargado, Cajero), conciliación bancaria de transferencias, auditoría inmutable (<em>soft-delete</em> con motivo obligatorio) y reportes Excel/PDF.</li>
                                 </ul>
                             </div>
-                            <button class="btn-toggle-details" data-target="detail-catano">Ver funcionalidades</button>
+                            <button class="btn-toggle-details" data-target="detail-catano">Ver Funcionalidades</button>
                         </div>
                         <div class="project-footer">
                             <span class="tech-badge">Next.js & React</span>
@@ -615,28 +615,30 @@
                     <!-- AM Hogar -->
                     <div class="project-card" id="proyecto-am-hogar">
                         <div class="project-header">
-                            <span class="project-tag">COMERCIO ELECTRÓNICO</span>
+                            <span class="project-tag">COMERCIO ELECTRÓNICO FULL-STACK</span>
                         </div>
                         <div class="project-body">
-                            <h3>AM Hogar · Tienda online</h3>
+                            <h3>AM Hogar · Plataforma de dropshipping</h3>
                             <p class="project-summary">
-                                Tienda online de productos para el hogar, tecnología y accesorios. Los clientes arman su pedido en el carrito, lo coordinan por WhatsApp y pueden consultar su estado con un enlace privado. La tienda ofrece entregas coordinadas en Santiago Capital y La Banda.
+                                Desarrollé una tienda online de tecnología y productos para el hogar con una API de pedidos y un panel de administración. La tienda registra el carrito como un pedido, genera un enlace privado de seguimiento y permite coordinar el pago y la entrega por WhatsApp.
                             </p>
                             <div class="project-detail-panel" id="detail-am-hogar">
                                 <ul>
-                                    <li><strong>Catálogo:</strong> Búsqueda de productos, filtros por categoría y orden por nombre o precio.</li>
-                                    <li><strong>Portal de promotores:</strong> Registro y acceso para consultar pedidos referidos, envíos, pagos y comisiones.</li>
+                                    <li>El <strong>catálogo de proveedores</strong> se sincroniza por SKU y conserva un historial de cambios para la revisión manual de productos.</li>
+                                    <li>El <strong>portal de promotores</strong> atribuye pedidos mediante enlaces de referido, muestra comisiones calculadas sobre el margen y permite consultar liquidaciones.</li>
+                                    <li>El <strong>panel administrativo</strong> centraliza pedidos, pagos, entregas y consultas de posventa.</li>
                                 </ul>
                             </div>
-                            <button class="btn-toggle-details" data-target="detail-am-hogar">Ver funcionalidades</button>
+                            <button class="btn-toggle-details" data-target="detail-am-hogar">Ver implementación</button>
                             <div class="project-actions">
                                 <a href="https://amhogar.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar tienda AM Hogar</a>
                             </div>
                         </div>
                         <div class="project-footer">
                             <span class="tech-badge">JavaScript</span>
-                            <span class="tech-badge">WhatsApp</span>
-                            <span class="tech-badge">Vercel</span>
+                            <span class="tech-badge">Python · FastAPI</span>
+                            <span class="tech-badge">SQLAlchemy · PostgreSQL</span>
+                            <span class="tech-badge">Vercel · Render</span>
                         </div>
                     </div>
 
